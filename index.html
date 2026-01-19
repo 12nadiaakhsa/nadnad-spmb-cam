@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antrian SPMB - SMA Negeri 1 Magetan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="https://cdn-icons-png.flaticon.com/512/2784/2784449.png" alt="Logo SMA">
+                <h1>SISTEM ANTRIAN SPMB</h1>
+            </div>
+            <div class="school-info">
+                <h2>SMA NEGERI 1 MAGETAN</h2>
+                <p>Tahun Ajaran 2023/2024</p>
+            </div>
+            <div class="datetime">
+                <div id="current-date"></div>
+                <div id="current-time"></div>
+            </div>
+        </header>
+
+        <main>
+            <section class="queue-display">
+                <div class="display-title">
+                    <i class="fas fa-user-graduate"></i>
+                    <h2>ANTRIAN SEDANG DIPANGGIL</h2>
+                </div>
+                <div class="current-call">
+                    <div class="call-info">
+                        <div class="call-number" id="current-number">-</div>
+                        <div class="call-operator" id="current-operator">Menunggu panggilan</div>
+                    </div>
+                    <div class="call-status">
+                        <div class="status-indicator" id="call-status">
+                            <i class="fas fa-pause-circle"></i>
+                            <span>SIAP MEMANGGIL</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="next-call">
+                    <h3><i class="fas fa-forward"></i> Antrian Berikutnya</h3>
+                    <div class="next-list">
+                        <div class="next-item">
+                            <span class="next-number">A001</span>
+                            <span class="next-op">Operator 1</span>
+                        </div>
+                        <div class="next-item">
+                            <span class="next-number">A002</span>
+                            <span class="next-op">Operator 2</span>
+                        </div>
+                        <div class="next-item">
+                            <span class="next-number">A003</span>
+                            <span class="next-op">Operator 3</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="control-panel">
+                <div class="panel-header">
+                    <i class="fas fa-sliders-h"></i>
+                    <h2>PANEL KONTROL ADMIN</h2>
+                </div>
+                
+                <div class="panel-content">
+                    <div class="queue-control">
+                        <h3><i class="fas fa-cogs"></i> Pengaturan Antrian</h3>
+                        
+                        <div class="control-group">
+                            <label for="queue-prefix"><i class="fas fa-tag"></i> Prefix Nomor</label>
+                            <select id="queue-prefix">
+                                <option value="A">A - Pendaftaran</option>
+                                <option value="B">B - Verifikasi</option>
+                                <option value="C">C - Wawancara</option>
+                            </select>
+                        </div>
+                        
+                        <div class="control-group">
+                            <label for="queue-start"><i class="fas fa-play-circle"></i> Mulai Dari Nomor</label>
+                            <input type="number" id="queue-start" min="1" max="999" value="1">
+                        </div>
+                        
+                        <div class="button-group">
+                            <button id="reset-queue" class="btn-reset">
+                                <i class="fas fa-redo"></i> Reset Antrian
+                            </button>
+                            <button id="add-queue" class="btn-add">
+                                <i class="fas fa-plus-circle"></i> Tambah Antrian
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="operator-control">
+                        <h3><i class="fas fa-users"></i> Pilih Operator</h3>
+                        <div class="operator-list" id="operator-list">
+                            <!-- Operator akan di-generate oleh JavaScript -->
+                        </div>
+                        
+                        <div class="selected-operator">
+                            <p><i class="fas fa-user-check"></i> Operator Terpilih: <span id="selected-operator-name">Belum dipilih</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="call-control">
+                        <h3><i class="fas fa-bullhorn"></i> Kontrol Panggilan</h3>
+                        <div class="call-buttons">
+                            <button id="call-btn" class="btn-call">
+                                <i class="fas fa-volume-up"></i> PANGGIL ANTRIAN
+                            </button>
+                            <button id="repeat-btn" class="btn-repeat">
+                                <i class="fas fa-redo"></i> ULANGI PANGGILAN
+                            </button>
+                            <button id="next-btn" class="btn-next">
+                                <i class="fas fa-forward"></i> ANTRIAN BERIKUTNYA
+                            </button>
+                        </div>
+                        
+                        <div class="volume-control">
+                            <label for="volume"><i class="fas fa-volume-up"></i> Volume Suara</label>
+                            <input type="range" id="volume" min="0" max="100" value="70">
+                            <span id="volume-value">70%</span>
+                        </div>
+                        
+                        <div class="voice-test">
+                            <button id="test-voice-btn" class="btn-test">
+                                <i class="fas fa-music"></i> TEST SUARA
+                            </button>
+                            <div class="voice-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Suara siap digunakan</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="queue-list">
+                <div class="list-header">
+                    <i class="fas fa-list-ol"></i>
+                    <h2>DAFTAR ANTRIAN</h2>
+                    <div class="total-queue">
+                        <span id="queue-total">0</span> Antrian
+                    </div>
+                </div>
+                
+                <div class="list-content" id="queue-list">
+                    <!-- Daftar antrian akan di-generate oleh JavaScript -->
+                    <div class="empty-list">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>Belum ada antrian</p>
+                    </div>
+                </div>
+                
+                <div class="list-footer">
+                    <div class="queue-stats">
+                        <div class="stat">
+                            <span class="stat-value" id="called-count">0</span>
+                            <span class="stat-label">Telah Dipanggil</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="waiting-count">0</span>
+                            <span class="stat-label">Menunggu</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-value" id="skipped-count">0</span>
+                            <span class="stat-label">Terlewat</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Sistem Antrian SPMB SMA Negeri 1 Magetan &copy; 2023</p>
+            <p class="footer-info">Tekan tombol <strong>"PANGGIL ANTRIAN"</strong> untuk memanggil nomor antrian berikutnya</p>
+        </footer>
+    </div>
+
+    <!-- Modal untuk informasi panggilan -->
+    <div class="modal" id="call-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-bullhorn"></i> SEDANG MEMANGGIL</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-call-number" id="modal-call-number">A001</div>
+                <div class="modal-call-operator" id="modal-call-operator">Operator 1</div>
+                <div class="modal-instruction">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Silakan menuju ke loket sesuai dengan operator yang disebutkan</p>
+                </div>
+                <div class="modal-timer">
+                    <i class="fas fa-clock"></i>
+                    <span id="call-timer">0</span> detik
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="close-call-btn" class="btn-close-call">
+                    <i class="fas fa-times"></i> Tutup Panggilan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="call-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"></audio>
+    <audio id="beep-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
